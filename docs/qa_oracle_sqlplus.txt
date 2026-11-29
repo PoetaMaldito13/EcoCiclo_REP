@@ -1,0 +1,532 @@
+spawn sqlplus -s -L / as sysdba
+WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
+ALTER SESSION SET CONTAINER=FREEPDB1;
+
+Session altered.
+
+SELECT SYS_CONTEXT('USERENV','CON_NAME') PDB FROM DUAL;
+SELECT BANNER_FULL FROM V$VERSION;
+@/tmp/01_creacion_usuario.sql
+
+PDB
+--------------------------------------------------------------------------------
+FREEPDB1
+
+
+BANNER_FULL
+--------------------------------------------------------------------------------
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for F
+ree
+Version 23.26.4.0.0
+
+
+Clave local PRY_ECOCICLO: 
+
+User created.
+
+
+Grant succeeded.
+
+EXIT SUCCESS
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+  NRO_LOTE PESO_BRUTO_KG KG_CONTAMINACION  PESO_NETO
+---------- ------------- ---------------- ----------
+      5004	    6200	     49.6     6150.4
+      5002	    4800	     57.6     4742.4
+      5007	    2100	    102.9     1997.1
+      5008	    1720	     94.6     1625.4
+      5001	    1250	    43.75    1206.25
+      5005	     310	     6.51     303.49
+
+6 rows selected.
+
+
+PUNTO
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TIPO_PUNTO									 CAPACIDAD_M3
+-------------------------------------------------------------------------------- ------------
+Punto Limpio La Florida - La Florida
+Punto Limpio										 38.5
+
+Punto Limpio Ñuñoa - Ñuñoa
+Punto Limpio										   45
+
+Centro de Acopio Quilicura - Quilicura
+Centro de Acopio									  320
+
+
+OK Comunas: 8
+OK Materialidades: 5
+OK Productores: 4
+OK Plantas: 4
+OK POM: 7
+OK Transportistas: 3
+OK Identity puntos: 4
+OK Secuencia subproductos: 6
+OK Secuencia lotes: 8
+OK Certificados: 6
+OK Transformaciones: 10
+OK Kg brutos: 17900.5
+OK Kg valorizados: 15505
+OK Kg merma: 875
+OK Kg contaminacion: 469.722
+OK Consulta 1: 6
+OK Consulta 2: 3
+OK Constraints deshabilitadas: 0
+
+PL/SQL procedure successfully completed.
+
+
+TABLE_NAME															 C   CANTIDAD
+-------------------------------------------------------------------------------------------------------------------------------- - ----------
+T_CERTIFICADO_VALORIZACION													 C	   11
+T_CERTIFICADO_VALORIZACION													 P	    1
+T_CERTIFICADO_VALORIZACION													 R	    3
+T_CERTIFICADO_VALORIZACION													 U	    1
+T_COMUNA															 C	    2
+T_COMUNA															 P	    1
+T_COMUNA															 U	    1
+T_DECLARACION_POM														 C	    5
+T_DECLARACION_POM														 P	    1
+T_DECLARACION_POM														 R	    2
+T_LOTE_RECOLECCION														 C	   11
+T_LOTE_RECOLECCION														 P	    1
+T_LOTE_RECOLECCION														 R	    3
+T_MATERIALIDAD															 C	    4
+T_MATERIALIDAD															 P	    1
+T_MATERIALIDAD															 U	    1
+T_PLANTA_RECICLADORA														 C	    5
+T_PLANTA_RECICLADORA														 P	    1
+T_PLANTA_RECICLADORA														 R	    1
+T_PLANTA_RECICLADORA														 U	    1
+T_PRODUCTOR															 C	    3
+T_PRODUCTOR															 P	    1
+T_PRODUCTOR															 U	    1
+T_PUNTO_ACOPIO															 C	    8
+T_PUNTO_ACOPIO															 P	    1
+T_PUNTO_ACOPIO															 R	    1
+T_SUBPRODUCTO															 C	    5
+T_SUBPRODUCTO															 P	    1
+T_SUBPRODUCTO															 R	    1
+T_SUBPRODUCTO															 U	    1
+T_TRANSFORMACION_LOTE														 C	    4
+T_TRANSFORMACION_LOTE														 P	    1
+T_TRANSFORMACION_LOTE														 R	    2
+T_TRANSPORTISTA 														 C	    4
+T_TRANSPORTISTA 														 P	    1
+T_TRANSPORTISTA 														 U	    1
+
+36 rows selected.
+
+
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+COLUMN_NAME															 GENERATION
+-------------------------------------------------------------------------------------------------------------------------------- ----------
+IDENTITY_OPTIONS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+T_PUNTO_ACOPIO
+ID_PUNTO															 ALWAYS
+START WITH: 10, INCREMENT BY: 1, MAX_VALUE: 9999999999999999999999999999, MIN_VALUE: 1, CYCLE_FLAG: N, CACHE_SIZE: 20, ORDER_FLAG: N, SCALE_FLAG: N, EXTEND_FLAG: N, SESSION_FLAG: N, KEEP_VALUE: N
+
+
+
+SEQUENCE_NAME															 INCREMENT_BY
+-------------------------------------------------------------------------------------------------------------------------------- ------------
+SEQ_LOTE_RECOLECCION															    1
+SEQ_SUBPRODUCTO 															    1
+
+
+ID_MATERIALIDAD NOMBRE_MATERIALIDAD																		 KG_VALORIZADOS
+--------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------- --------------
+              1 Papel y cartón                                                                                                                                                             6140
+	      3 Vidrio																					   6050
+              2 Plástico PET                                                                                                                                                               3030
+	      4 Metal - Aluminio																			    285
+              5 Cartón para líquidos                                                                                                                                                          0
+
+
+  NRO_LOTE NOMBRE_MATERIALIDAD																		    PESO_BRUTO_KG
+---------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------- -------------
+PORC_CONTAMINACION KG_CONTAMINACION
+------------------ ----------------
+      5003 Plástico PET                                                                                                                                                             980.5
+	       8.4	     82.362
+
+      5006 Cartón para líquidos                                                                                                                                                       540
+		 6	       32.4
+
+      5008 Papel y cartón                                                                                                                                                            1720
+	       5.5	       94.6
+
+      5007 Plástico PET                                                                                                                                                              2100
+	       4.9	      102.9
+
+      5001 Plástico PET                                                                                                                                                              1250
+	       3.5	      43.75
+
+      5005 Metal - Aluminio																			      310
+	       2.1	       6.51
+
+      5002 Papel y cartón                                                                                                                                                            4800
+	       1.2	       57.6
+
+      5004 Vidrio																				     6200
+		.8	       49.6
+
+
+8 rows selected.
+
+
+ID_PRODUCTOR
+------------
+RAZON_SOCIAL
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   KG_META KG_ACREDITADOS CUMPLIMIENTO_PCT
+---------- -------------- ----------------
+	 101
+Bebidas Andinas S.A.
+     28575	     1405	      4.92
+
+	 102
+Lácteos del Valle SpA
+     28864	     4550	     15.76
+
+	 103
+Cosmética Natural Ltda.
+      1920	     1910	     99.48
+
+	 104
+Snacks La Pradera S.A.
+     13640	     7640	     56.01
+
+
+
+NRO_CERTIFICADO 					       NRO_LOTE PESO_BRUTO_KG KG_VALORIZADOS   KG_MERMA KG_SUBPRODUCTOS DIFERENCIA_BALANCE
+------------------------------------------------------------ ---------- ------------- -------------- ---------- --------------- ------------------
+TRATAMIENTO
+----------------------------------------------------------------------------------------------------
+CV-2026-001							   5001 	 1250		1120	    130 	   1120 		 0
+Reciclaje
+
+CV-2026-002							   5002 	 4800		4550	    250 	   4550 		 0
+Reciclaje
+
+CV-2026-003							   5004 	 6200		6050	    150 	   6050 		 0
+Reciclaje
+
+CV-2026-004							   5005 	  310		 285	     25 	    285 		 0
+Reciclaje
+
+CV-2026-005							   5007 	 2100		1910	    190 	   1910 		 0
+Reciclaje
+
+CV-2026-006							   5008 	 1720		1590	    130 	   1590 		 0
+Valorizacion energetica
+
+
+6 rows selected.
+

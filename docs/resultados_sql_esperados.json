@@ -1,0 +1,70 @@
+{
+  "conteos": {
+    "comuna": 8,
+    "materialidad": 5,
+    "productor": 4,
+    "planta_recicladora": 4,
+    "declaracion_pom": 7,
+    "transportista": 3,
+    "punto_acopio": 4,
+    "subproducto": 6,
+    "lote_recoleccion": 8,
+    "certificado_valorizacion": 6,
+    "transformacion_lote": 10
+  },
+  "consulta_1": [
+    {
+      "NRO_LOTE": 5004,
+      "PESO_BRUTO_KG": 6200,
+      "KG_CONTAMINACION": 49.6,
+      "PESO_NETO": 6150.4
+    },
+    {
+      "NRO_LOTE": 5002,
+      "PESO_BRUTO_KG": 4800,
+      "KG_CONTAMINACION": 57.6,
+      "PESO_NETO": 4742.4
+    },
+    {
+      "NRO_LOTE": 5007,
+      "PESO_BRUTO_KG": 2100,
+      "KG_CONTAMINACION": 102.9,
+      "PESO_NETO": 1997.1
+    },
+    {
+      "NRO_LOTE": 5008,
+      "PESO_BRUTO_KG": 1720,
+      "KG_CONTAMINACION": 94.6,
+      "PESO_NETO": 1625.4
+    },
+    {
+      "NRO_LOTE": 5001,
+      "PESO_BRUTO_KG": 1250,
+      "KG_CONTAMINACION": 43.75,
+      "PESO_NETO": 1206.25
+    },
+    {
+      "NRO_LOTE": 5005,
+      "PESO_BRUTO_KG": 310,
+      "KG_CONTAMINACION": 6.51,
+      "PESO_NETO": 303.49
+    }
+  ],
+  "consulta_2": [
+    {
+      "PUNTO": "Punto Limpio La Florida - La Florida",
+      "TIPO_PUNTO": "Punto Limpio",
+      "CAPACIDAD_M3": 38.5
+    },
+    {
+      "PUNTO": "Punto Limpio Ñuñoa - Ñuñoa",
+      "TIPO_PUNTO": "Punto Limpio",
+      "CAPACIDAD_M3": 45
+    },
+    {
+      "PUNTO": "Centro de Acopio Quilicura - Quilicura",
+      "TIPO_PUNTO": "Centro de Acopio",
+      "CAPACIDAD_M3": 320
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+
+> ecociclo-rep@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: poblado exacto, 11 tablas y 65 filas; consultas académicas
+ok 1 - poblado exacto, 11 tablas y 65 filas; consultas académicas
+  ---
+  duration_ms: 8.7501
+  ...
+# Subtest: dashboard: no duplica certificados por transformación; cumplimiento ponderado
+ok 2 - dashboard: no duplica certificados por transformación; cumplimiento ponderado
+  ---
+  duration_ms: 2.2565
+  ...
+# Subtest: año sin datos y metas cero no producen división por cero
+ok 3 - año sin datos y metas cero no producen división por cero
+  ---
+  duration_ms: 1.4867
+  ...
+# Subtest: flujo completo y actualización transversal de indicadores
+ok 4 - flujo completo y actualización transversal de indicadores
+  ---
+  duration_ms: 4.4043
+  ...
+# Subtest: rechaza peso inválido, fecha inválida, FK inexistente
+ok 5 - rechaza peso inválido, fecha inválida, FK inexistente
+  ---
+  duration_ms: 3.2336
+  ...
+# Subtest: rechaza certificado de lote recibido o rechazado
+ok 6 - rechaza certificado de lote recibido o rechazado
+  ---
+  duration_ms: 1.438
+  ...
+# Subtest: rollback: balance, materialidad y subproducto duplicado
+ok 7 - rollback: balance, materialidad y subproducto duplicado
+  ---
+  duration_ms: 2.8786
+  ...
+# Subtest: certificación concurrente: solo una gana
+ok 8 - certificación concurrente: solo una gana
+  ---
+  duration_ms: 3.0561
+  ...
+# Subtest: catálogos: identity, sequence, unique y protección histórica
+ok 9 - catálogos: identity, sequence, unique y protección histórica
+  ---
+  duration_ms: 2.0265
+  ...
+# Subtest: API HTTP: health, year, escrituras y error consistente
+ok 10 - API HTTP: health, year, escrituras y error consistente
+  ---
+  duration_ms: 67.7912
+  ...
+# Subtest: consulta académica conserva la precisión de Oracle antes de ordenar y exportar
+ok 11 - consulta académica conserva la precisión de Oracle antes de ordenar y exportar
+  ---
+  duration_ms: 5.4086
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 266.0204

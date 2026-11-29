@@ -1,0 +1,6 @@
+Edge (modo demo) | 2026-11-29 · Playwright · Windows
+PASS: Dashboard inicial, 11 listados y detalles, filtro, búsqueda, control de calidad, ambas consultas y CSV, alta/clasificación/certificado, error y recuperación, métricas tras escritura, tema y responsive 1440/1366/1024/390. Sin excepciones JS.
+PASS: Alta y edición de POM, cambio de período 2026–2027 y paginación. Enlace de salto operativo por teclado.
+
+Edge (Oracle, esquema PRY_ECOCICLO_QA) | 2026-11-29
+PASS: Dashboard inicial, 11 listados y detalles, filtro, búsqueda, control de calidad, ambas consultas y CSV, alta/clasificación/certificado, error y recuperación, métricas tras escritura, tema y responsive 1440/1366/1024/390. Sin excepciones JS.

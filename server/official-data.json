@@ -1,0 +1,451 @@
+{
+  "comuna": [
+    {
+      "id_comuna": 1,
+      "nombre_comuna": "Maipú"
+    },
+    {
+      "id_comuna": 2,
+      "nombre_comuna": "Renca"
+    },
+    {
+      "id_comuna": 3,
+      "nombre_comuna": "Llay-Llay"
+    },
+    {
+      "id_comuna": 4,
+      "nombre_comuna": "Lampa"
+    },
+    {
+      "id_comuna": 5,
+      "nombre_comuna": "Ñuñoa"
+    },
+    {
+      "id_comuna": 6,
+      "nombre_comuna": "Quilicura"
+    },
+    {
+      "id_comuna": 7,
+      "nombre_comuna": "La Florida"
+    },
+    {
+      "id_comuna": 8,
+      "nombre_comuna": "San Bernardo"
+    }
+  ],
+  "materialidad": [
+    {
+      "id_materialidad": 1,
+      "nombre_materialidad": "Papel y cartón",
+      "meta_valorizacion_pct": 32
+    },
+    {
+      "id_materialidad": 2,
+      "nombre_materialidad": "Plástico PET",
+      "meta_valorizacion_pct": 15
+    },
+    {
+      "id_materialidad": 3,
+      "nombre_materialidad": "Vidrio",
+      "meta_valorizacion_pct": 22
+    },
+    {
+      "id_materialidad": 4,
+      "nombre_materialidad": "Metal - Aluminio",
+      "meta_valorizacion_pct": 30
+    },
+    {
+      "id_materialidad": 5,
+      "nombre_materialidad": "Cartón para líquidos",
+      "meta_valorizacion_pct": 18
+    }
+  ],
+  "productor": [
+    {
+      "id_productor": 101,
+      "rut_productor": "76.345.120-K",
+      "razon_social": "Bebidas Andinas S.A.",
+      "email_contacto": "rep@bebidasandinas.cl"
+    },
+    {
+      "id_productor": 102,
+      "rut_productor": "96.778.450-3",
+      "razon_social": "Lácteos del Valle SpA",
+      "email_contacto": "sostenibilidad@lacteosvalle.cl"
+    },
+    {
+      "id_productor": 103,
+      "rut_productor": "77.210.890-5",
+      "razon_social": "Cosmética Natural Ltda.",
+      "email_contacto": "contacto@cosmeticanatural.cl"
+    },
+    {
+      "id_productor": 104,
+      "rut_productor": "76.902.334-1",
+      "razon_social": "Snacks La Pradera S.A.",
+      "email_contacto": null
+    }
+  ],
+  "planta_recicladora": [
+    {
+      "id_planta": 1,
+      "rut_planta": "76.554.001-2",
+      "nombre_planta": "Recicladora PET Maipú",
+      "fk_id_comuna": 1,
+      "resolucion_sanitaria": "RS-2023-1180"
+    },
+    {
+      "id_planta": 2,
+      "rut_planta": "77.889.120-4",
+      "nombre_planta": "Cartonera Renca",
+      "fk_id_comuna": 2,
+      "resolucion_sanitaria": "RS-2022-0457"
+    },
+    {
+      "id_planta": 3,
+      "rut_planta": "76.110.778-9",
+      "nombre_planta": "Vidriera Circular Llay-Llay",
+      "fk_id_comuna": 3,
+      "resolucion_sanitaria": "RS-2024-0099"
+    },
+    {
+      "id_planta": 4,
+      "rut_planta": "77.302.456-8",
+      "nombre_planta": "Fundición Metales Lampa",
+      "fk_id_comuna": 4,
+      "resolucion_sanitaria": "RS-2021-0712"
+    }
+  ],
+  "declaracion_pom": [
+    {
+      "fk_id_productor": 101,
+      "fk_id_materialidad": 2,
+      "anio": 2026,
+      "toneladas_declaradas": 120.5
+    },
+    {
+      "fk_id_productor": 101,
+      "fk_id_materialidad": 4,
+      "anio": 2026,
+      "toneladas_declaradas": 35
+    },
+    {
+      "fk_id_productor": 102,
+      "fk_id_materialidad": 1,
+      "anio": 2026,
+      "toneladas_declaradas": 45.2
+    },
+    {
+      "fk_id_productor": 102,
+      "fk_id_materialidad": 5,
+      "anio": 2026,
+      "toneladas_declaradas": 80
+    },
+    {
+      "fk_id_productor": 103,
+      "fk_id_materialidad": 2,
+      "anio": 2026,
+      "toneladas_declaradas": 12.8
+    },
+    {
+      "fk_id_productor": 104,
+      "fk_id_materialidad": 1,
+      "anio": 2026,
+      "toneladas_declaradas": 22
+    },
+    {
+      "fk_id_productor": 104,
+      "fk_id_materialidad": 3,
+      "anio": 2026,
+      "toneladas_declaradas": 30
+    }
+  ],
+  "transportista": [
+    {
+      "id_transportista": 1,
+      "rut_transportista": "78.112.330-6",
+      "nombre_transportista": "Transportes Reciclar Ltda.",
+      "patente_camion": "RTXZ21"
+    },
+    {
+      "id_transportista": 2,
+      "rut_transportista": "77.654.981-0",
+      "nombre_transportista": "Logística Verde SpA",
+      "patente_camion": "PKLD88"
+    },
+    {
+      "id_transportista": 3,
+      "rut_transportista": "12.876.554-3",
+      "nombre_transportista": "Juan Carlos Pizarro Toro",
+      "patente_camion": "HJRT45"
+    }
+  ],
+  "punto_acopio": [
+    {
+      "id_punto": 10,
+      "nombre_punto": "Punto Limpio Ñuñoa",
+      "tipo_punto": "Punto Limpio",
+      "direccion": "Av. Grecia 3400",
+      "fk_id_comuna": 5,
+      "capacidad_m3": 45
+    },
+    {
+      "id_punto": 11,
+      "nombre_punto": "Centro de Acopio Quilicura",
+      "tipo_punto": "Centro de Acopio",
+      "direccion": "Av. Lo Echevers 550",
+      "fk_id_comuna": 6,
+      "capacidad_m3": 320
+    },
+    {
+      "id_punto": 12,
+      "nombre_punto": "Punto Limpio La Florida",
+      "tipo_punto": "Punto Limpio",
+      "direccion": "Av. Walker Martínez 2150",
+      "fk_id_comuna": 7,
+      "capacidad_m3": 38.5
+    },
+    {
+      "id_punto": 13,
+      "nombre_punto": "Contenedor Verde Parque Sur",
+      "tipo_punto": "Contenedor Verde",
+      "direccion": "Calle Los Aromos 1200",
+      "fk_id_comuna": 8,
+      "capacidad_m3": 6
+    }
+  ],
+  "subproducto": [
+    {
+      "id_subproducto": 1,
+      "nombre_subproducto": "Escamas de PET lavado",
+      "fk_id_materialidad": 2,
+      "precio_tonelada": 420000
+    },
+    {
+      "id_subproducto": 2,
+      "nombre_subproducto": "Pellet rPET grado alimentario",
+      "fk_id_materialidad": 2,
+      "precio_tonelada": 980000
+    },
+    {
+      "id_subproducto": 3,
+      "nombre_subproducto": "Fardo de cartón OCC",
+      "fk_id_materialidad": 1,
+      "precio_tonelada": 95000
+    },
+    {
+      "id_subproducto": 4,
+      "nombre_subproducto": "Pulpa de papel reciclado",
+      "fk_id_materialidad": 1,
+      "precio_tonelada": 150000
+    },
+    {
+      "id_subproducto": 5,
+      "nombre_subproducto": "Calcín de vidrio",
+      "fk_id_materialidad": 3,
+      "precio_tonelada": 60000
+    },
+    {
+      "id_subproducto": 6,
+      "nombre_subproducto": "Lingote de aluminio",
+      "fk_id_materialidad": 4,
+      "precio_tonelada": 1450000
+    }
+  ],
+  "lote_recoleccion": [
+    {
+      "nro_lote": 5001,
+      "fk_id_punto": 10,
+      "fk_id_materialidad": 2,
+      "fk_id_transportista": 1,
+      "fecha_recoleccion": "2026-03-02",
+      "peso_bruto_kg": 1250,
+      "porc_contaminacion": 3.5,
+      "estado_lote": "Clasificado"
+    },
+    {
+      "nro_lote": 5002,
+      "fk_id_punto": 11,
+      "fk_id_materialidad": 1,
+      "fk_id_transportista": 2,
+      "fecha_recoleccion": "2026-03-03",
+      "peso_bruto_kg": 4800,
+      "porc_contaminacion": 1.2,
+      "estado_lote": "Clasificado"
+    },
+    {
+      "nro_lote": 5003,
+      "fk_id_punto": 12,
+      "fk_id_materialidad": 2,
+      "fk_id_transportista": 1,
+      "fecha_recoleccion": "2026-03-05",
+      "peso_bruto_kg": 980.5,
+      "porc_contaminacion": 8.4,
+      "estado_lote": "Rechazado"
+    },
+    {
+      "nro_lote": 5004,
+      "fk_id_punto": 11,
+      "fk_id_materialidad": 3,
+      "fk_id_transportista": 2,
+      "fecha_recoleccion": "2026-03-06",
+      "peso_bruto_kg": 6200,
+      "porc_contaminacion": 0.8,
+      "estado_lote": "Clasificado"
+    },
+    {
+      "nro_lote": 5005,
+      "fk_id_punto": 13,
+      "fk_id_materialidad": 4,
+      "fk_id_transportista": 3,
+      "fecha_recoleccion": "2026-03-09",
+      "peso_bruto_kg": 310,
+      "porc_contaminacion": 2.1,
+      "estado_lote": "Clasificado"
+    },
+    {
+      "nro_lote": 5006,
+      "fk_id_punto": 10,
+      "fk_id_materialidad": 5,
+      "fk_id_transportista": 1,
+      "fecha_recoleccion": "2026-03-10",
+      "peso_bruto_kg": 540,
+      "porc_contaminacion": 6,
+      "estado_lote": "Recibido"
+    },
+    {
+      "nro_lote": 5007,
+      "fk_id_punto": 11,
+      "fk_id_materialidad": 2,
+      "fk_id_transportista": 2,
+      "fecha_recoleccion": "2026-03-12",
+      "peso_bruto_kg": 2100,
+      "porc_contaminacion": 4.9,
+      "estado_lote": "Clasificado"
+    },
+    {
+      "nro_lote": 5008,
+      "fk_id_punto": 12,
+      "fk_id_materialidad": 1,
+      "fk_id_transportista": 3,
+      "fecha_recoleccion": "2026-03-13",
+      "peso_bruto_kg": 1720,
+      "porc_contaminacion": 5.5,
+      "estado_lote": "Clasificado"
+    }
+  ],
+  "certificado_valorizacion": [
+    {
+      "nro_certificado": "CV-2026-001",
+      "fk_nro_lote": 5001,
+      "fk_id_planta": 1,
+      "fk_id_productor": 101,
+      "fecha_emision": "2026-03-20",
+      "kg_valorizados": 1120,
+      "kg_merma": 130,
+      "tratamiento": "Reciclaje"
+    },
+    {
+      "nro_certificado": "CV-2026-002",
+      "fk_nro_lote": 5002,
+      "fk_id_planta": 2,
+      "fk_id_productor": 102,
+      "fecha_emision": "2026-03-21",
+      "kg_valorizados": 4550,
+      "kg_merma": 250,
+      "tratamiento": "Reciclaje"
+    },
+    {
+      "nro_certificado": "CV-2026-003",
+      "fk_nro_lote": 5004,
+      "fk_id_planta": 3,
+      "fk_id_productor": 104,
+      "fecha_emision": "2026-03-23",
+      "kg_valorizados": 6050,
+      "kg_merma": 150,
+      "tratamiento": "Reciclaje"
+    },
+    {
+      "nro_certificado": "CV-2026-004",
+      "fk_nro_lote": 5005,
+      "fk_id_planta": 4,
+      "fk_id_productor": 101,
+      "fecha_emision": "2026-03-24",
+      "kg_valorizados": 285,
+      "kg_merma": 25,
+      "tratamiento": "Reciclaje"
+    },
+    {
+      "nro_certificado": "CV-2026-005",
+      "fk_nro_lote": 5007,
+      "fk_id_planta": 1,
+      "fk_id_productor": 103,
+      "fecha_emision": "2026-03-27",
+      "kg_valorizados": 1910,
+      "kg_merma": 190,
+      "tratamiento": "Reciclaje"
+    },
+    {
+      "nro_certificado": "CV-2026-006",
+      "fk_nro_lote": 5008,
+      "fk_id_planta": 2,
+      "fk_id_productor": 104,
+      "fecha_emision": "2026-03-28",
+      "kg_valorizados": 1590,
+      "kg_merma": 130,
+      "tratamiento": "Valorizacion energetica"
+    }
+  ],
+  "transformacion_lote": [
+    {
+      "fk_nro_lote": 5001,
+      "fk_id_subproducto": 1,
+      "kg_obtenidos": 700
+    },
+    {
+      "fk_nro_lote": 5001,
+      "fk_id_subproducto": 2,
+      "kg_obtenidos": 420
+    },
+    {
+      "fk_nro_lote": 5002,
+      "fk_id_subproducto": 3,
+      "kg_obtenidos": 3900
+    },
+    {
+      "fk_nro_lote": 5002,
+      "fk_id_subproducto": 4,
+      "kg_obtenidos": 650
+    },
+    {
+      "fk_nro_lote": 5004,
+      "fk_id_subproducto": 5,
+      "kg_obtenidos": 6050
+    },
+    {
+      "fk_nro_lote": 5005,
+      "fk_id_subproducto": 6,
+      "kg_obtenidos": 285
+    },
+    {
+      "fk_nro_lote": 5007,
+      "fk_id_subproducto": 1,
+      "kg_obtenidos": 1150
+    },
+    {
+      "fk_nro_lote": 5007,
+      "fk_id_subproducto": 2,
+      "kg_obtenidos": 760
+    },
+    {
+      "fk_nro_lote": 5008,
+      "fk_id_subproducto": 3,
+      "kg_obtenidos": 1210
+    },
+    {
+      "fk_nro_lote": 5008,
+      "fk_id_subproducto": 4,
+      "kg_obtenidos": 380
+    }
+  ]
+}

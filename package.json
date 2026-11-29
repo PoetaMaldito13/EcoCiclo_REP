@@ -1,0 +1,14 @@
+{
+  "name": "ecociclo-rep",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.18.0" },
+  "scripts": {
+    "start": "node --env-file=.env server/index.mjs",
+    "demo": "node server/index.mjs --demo",
+    "test": "node --test",
+    "check": "node tools/check.mjs"
+  },
+  "dependencies": { "oracledb": "^6.7.1" }
+}

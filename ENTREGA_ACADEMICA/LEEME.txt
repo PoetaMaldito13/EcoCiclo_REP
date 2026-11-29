@@ -1,0 +1,3 @@
+El ZIP contiene los dos scripts SQL ejecutados con SQL*Plus en Oracle Free.
+Formato de entrega en AVA: PruebaparcialN3_[seccion]_[NombreApellido].zip
+Reemplazar los campos con los datos del estudiante y entregar en el buzon de la asignatura.

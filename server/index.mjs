@@ -1,0 +1,23 @@
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {createDemoStore,createOracleStore,AppError} from './store.mjs';
+import {analytics,academicQueries} from './analytics.mjs';
+import {createMaster,updateMaster,createLot,classifyLot,certify} from './services.mjs';
+const files={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.mjs':'app.mjs','/model.mjs':'model.mjs'};
+const mime={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',mjs:'text/javascript; charset=utf-8'};
+const err=(s,m)=>{throw new AppError(s,m)};
+async function json(req){if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))err(415,'Se requiere application/json.');let n=0,chunks=[];for await(const b of req){n+=b.length;if(n>65536)err(413,'Solicitud demasiado grande.');chunks.push(b);}try{const v=JSON.parse(Buffer.concat(chunks).toString());if(!v||Array.isArray(v)||typeof v!=='object')err(422,'Se esperaba un objeto.');return v;}catch(e){if(e instanceof AppError)throw e;err(400,'JSON inválido.');}}
+export function buildServer(store){return createServer(async(req,res)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");res.setHeader('Referrer-Policy','no-referrer');res.setHeader('Cache-Control','no-store');const send=(status,body)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(body));};try{const url=new URL(req.url,'http://localhost'),path=url.pathname,method=req.method;if(path.startsWith('/api/')){if(!['GET','POST','PUT'].includes(method))err(405,'Método no permitido.');if(method!=='GET'&&req.headers.origin){const o=new URL(req.headers.origin);if(o.host!==req.headers.host)err(403,'Origen no permitido.');}
+ let data,status=200;const m=path.match(/^\/api\/catalogos\/([a-z_]+)$/),op=path.match(/^\/api\/lotes\/(\d+)\/(clasificar|certificar)$/);
+ if(method==='GET'&&path==='/api/health')data=await store.read(s=>({status:'ok',mode:store.mode,tables:Object.keys(s).length}));
+ else if(method==='GET'&&path==='/api/workspace'){const year=Number(url.searchParams.get('year')||2026);if(!Number.isInteger(year)||year<1900||year>9999)err(422,'Año inválido.');data=await store.read(s=>({mode:store.mode,data:s,analytics:analytics(s,year),queries:academicQueries(s)}));}
+ else if(m&&method==='POST'){data=await createMaster(store,m[1],await json(req));status=201;}
+ else if(m&&method==='PUT')data=await updateMaster(store,m[1],await json(req));
+ else if(method==='POST'&&path==='/api/lotes'){data=await createLot(store,await json(req));status=201;}
+ else if(method==='POST'&&op){const id=Number(op[1]);if(!Number.isSafeInteger(id)||id<1)err(422,'Lote inválido.');const b=await json(req);data=op[2]==='clasificar'?await classifyLot(store,id,b):await certify(store,id,b);status=op[2]==='certificar'?201:200;}
+ else err(404,'Ruta no encontrada.');return send(status,{success:true,data});}
+ if(method!=='GET'||!Object.hasOwn(files,path))err(404,'Página no encontrada.');const filename=files[path],body=await readFile(new URL(filename==='model.mjs'?'./model.mjs':'../client/'+filename,import.meta.url));res.writeHead(200,{'Content-Type':mime[filename.split('.').at(-1)]});res.end(body);
+ }catch(e){const status=e instanceof AppError?e.status:503;if(!(e instanceof AppError))console.error('Error de operación:',e.code||e.errorNum||e.name);if(!res.headersSent)send(status,{success:false,error:e instanceof AppError?e.message:'Servicio o base de datos no disponible. Revisa la consola del servidor.'});else res.end();}});}
+async function main(){const demo=process.argv.includes('--demo');const store=demo?await createDemoStore():await createOracleStore(process.env);const port=Number(process.env.PORT||5175);if(!Number.isInteger(port)||port<1024||port>65535)throw new Error('PORT inválido');const server=buildServer(store);server.on('error',e=>{console.error(e.code==='EADDRINUSE'?`Puerto ${port} ocupado. Configura PORT.`:e.message);process.exitCode=1;store.close().catch(()=>{});});server.listen(port,'127.0.0.1',()=>console.log(`EcoCiclo REP | ${store.mode.toUpperCase()} | http://127.0.0.1:${port}`));for(const sig of ['SIGINT','SIGTERM'])process.once(sig,()=>server.close(()=>store.close().finally(()=>process.exit(0))));}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(e=>{console.error('No se pudo iniciar:',e.message);process.exitCode=1;});

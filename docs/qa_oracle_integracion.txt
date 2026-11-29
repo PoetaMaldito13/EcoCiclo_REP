@@ -1,0 +1,12 @@
+Oracle Database Free | 2026-11-29 | instancia aislada; PDB FREEPDB1.
+Imagen oficial: container-registry.oracle.com/database/free@sha256:f5a1791bf5628fd1a97e07584ff5ac5537da5021c23e70f5083f48c8fcd6476e
+DDL, poblado y auditoría ejecutados con SQL*Plus en PRY_ECOCICLO y PRY_ECOCICLO_QA.
+
+Esquema inicial PRY_ECOCICLO
+PASS Oracle 23.26.4.0.0 | consultas académicas y agregados del dashboard coinciden con los SELECT.
+PASS 65 filas de las 11 tablas iguales al poblado de la demo; 15.505 kg valorizados.
+
+Esquema aislado PRY_ECOCICLO_QA, después del recorrido Edge
+PASS Oracle 23.26.4.0.0 | consultas académicas y agregados del dashboard coinciden con los SELECT.
+PASS Tras reiniciar el backend persisten lote clasificado, certificado y transformación; 16.455 kg.
+PASS Oracle rechaza balance inválido sin guardar certificado y admite un único certificado concurrente.

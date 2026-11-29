@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.pdf binary
+docs/qa_oracle_sqlplus.txt -whitespace

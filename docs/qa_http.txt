@@ -1,0 +1,3 @@
+2026-11-29 | HTTP local
+DEMO 5175: 15505 kg valorizados, 8 lotes
+ORACLE 5187: 15505 kg valorizados, 8 lotes

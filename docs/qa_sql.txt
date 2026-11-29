@@ -1,0 +1,3 @@
+Espejo SQLite: 11 tablas, 65 filas; PK/FK/UN/CHECK verificadas al insertar; consultas 1 y 2 orden y valores correctos.
+No equivale a ejecutar DDL Oracle ni IDENTITY/SEQUENCE reales.
+Restricciones nombradas en DDL: 92 (incluye NOT NULL).
